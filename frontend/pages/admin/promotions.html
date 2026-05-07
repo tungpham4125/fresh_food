@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khuyến mãi - FreshFood Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <style>
+        body { font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: #f8f9fa; }
+        .sidebar-active { background-color: #f0fdf4; color: #15803d; font-weight: 800; border-left: 4px solid #16a34a; }
+        .primary-gradient { background: linear-gradient(135deg, #28a745 0%, #006e25 100%); }
+        
+        .ticket {
+            position: relative;
+            background: #ffffff;
+            border-radius: 1.5rem;
+            display: flex;
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f1f5f9;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .ticket:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); border-color: #16a34a; }
+        .ticket::before, .ticket::after {
+            content: '';
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background-color: #f8f9fa;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 1px solid #f1f5f9;
+        }
+        .ticket::before { left: -16px; clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%); }
+        .ticket::after { right: -16px; clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%); border-left: none; }
+        
+        .ticket-left {
+            border-right: 2px dashed #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-width: 100px;
+            max-width: 130px;
+        }
+        .ticket-right { padding: 2rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .coupon-code {
+            position: relative;
+            background-size: 20px 20px;
+            background-image: radial-gradient(circle at 10px 10px, #f1f5f9 2px, transparent 0);
+        }
+        
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="text-slate-900 antialiased flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-[260px] bg-white border-r border-slate-100 flex flex-col shrink-0 z-50 fixed inset-y-0 left-0 lg:static -translate-x-full lg:translate-x-0 transition-transform duration-300">
+        <div class="h-20 flex items-center px-8 border-b border-slate-50 mb-6">
+            <span class="text-xl font-extrabold text-green-700 tracking-tighter uppercase leading-none">FreshFood<br>
+            <span class="text-[10px] text-slate-300 tracking-widest font-bold">Hệ thống Admin</span></span>
+        </div>
+
+        <nav class="flex-1 px-4 space-y-1 overflow-y-auto">
+            <a href="dashboard.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-slate-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined text-xl">dashboard</span><span class="text-sm font-bold">Tổng quan</span></a>
+            <a href="products.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-slate-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined text-xl">inventory_2</span><span class="text-sm font-bold">Sản phẩm</span></a>
+            <a href="orders.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-slate-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined text-xl">shopping_cart</span><span class="text-sm font-bold">Đơn hàng</span></a>
+            <a href="users.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-slate-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined text-xl">group</span><span class="text-sm font-bold">Khách hàng</span></a>
+            <a href="promotions.html" class="flex items-center gap-4 py-3 px-4 rounded-xl sidebar-active">
+                <span class="material-symbols-outlined text-xl">sell</span>
+                <span class="text-sm">Khuyến mãi</span>
+            </a>
+            <a href="staff.html" class="flex items-center gap-4 py-3 px-4 text-slate-500 hover:bg-slate-50 hover:text-green-700 rounded-xl transition-all"><span class="material-symbols-outlined text-xl">badge</span><span class="text-sm font-bold">Nhân viên</span></a>
+            
+        </nav>
+        
+        <div class="px-4 py-6 border-t border-slate-100 mt-auto">
+            <button onclick="logoutAdmin()" class="flex items-center gap-4 w-full py-3 px-4 text-red-500 hover:bg-red-50 rounded-xl transition-all">
+                <span class="material-symbols-outlined text-xl">logout</span>
+                <span class="text-sm font-bold">Đăng xuất</span>
+            </button>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0 bg-[#f8f9fa]">
+        <header class="h-16 bg-white/80 backdrop-blur-md border-b border-slate-100 flex items-center justify-between px-8 sticky top-0 z-40">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="lg:hidden text-slate-500"><span class="material-symbols-outlined">menu</span></button>
+                <h1 class="text-lg font-bold text-slate-800 tracking-tight">Marketing & Khuyến mãi</h1>
+            </div>
+            <button onclick="openCreateModal()" class="primary-gradient text-white px-8 py-2.5 rounded-full font-black text-[10px] uppercase tracking-widest hover:scale-[1.02] shadow-lg shadow-green-600/10 flex items-center gap-2 transition duration-300">
+                <span class="material-symbols-outlined text-sm">confirmation_number</span> Tạo Mã Coupon
+            </button>
+        </header>
+
+        <main class="flex-1 overflow-y-auto p-10 space-y-10">
+            <!-- Header Stats -->
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-800 tracking-tighter uppercase mb-1">Kho Voucher Hệ Thống</h2>
+                    <p class="text-slate-400 font-bold text-[10px] tracking-widest uppercase">Các chương trình đang kích hoạt & hết hạn</p>
+                </div>
+            </div>
+
+            <!-- Ticket Grid -->
+            <div id="tickets-grid" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8"></div>
+        </main>
+    </div>
+
+    <!-- Create Promotion Modal -->
+    <div id="create-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] items-center justify-center p-4">
+        <div class="bg-white rounded-[2rem] w-full max-w-xl shadow-2xl overflow-hidden border border-slate-100">
+            <div class="bg-gradient-to-r from-green-600 to-green-700 p-6 text-white flex justify-between items-center">
+                <div>
+                    <div class="text-[10px] font-black uppercase tracking-widest opacity-70 mb-1" id="modal-subtitle">Tạo voucher</div>
+                    <h3 class="text-2xl font-black" id="modal-title">Tạo mã giảm giá mới</h3>
+                </div>
+                <button onclick="closeCreateModal()" class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition text-xl font-bold">&times;</button>
+            </div>
+            <div class="p-6 space-y-5">
+                <input type="hidden" id="promo-id">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Mã voucher</label>
+                        <input id="promo-code" class="mt-2 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-100 font-black uppercase tracking-widest text-sm outline-none focus:ring-2 focus:ring-green-500/20" placeholder="FRESH20" oninput="this.value=this.value.toUpperCase()">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Đơn tối thiểu (đ)</label>
+                        <input id="promo-min" type="number" class="mt-2 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-100 font-bold text-sm outline-none focus:ring-2 focus:ring-green-500/20" placeholder="200000">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Giảm theo %</label>
+                        <input id="promo-percent" type="number" class="mt-2 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-100 font-bold text-sm outline-none focus:ring-2 focus:ring-green-500/20" placeholder="20">
+                        <div class="text-[10px] text-slate-400 font-bold mt-2">Để trống nếu giảm theo số tiền.</div>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Giảm theo tiền (đ)</label>
+                        <input id="promo-amount" type="number" class="mt-2 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-100 font-bold text-sm outline-none focus:ring-2 focus:ring-green-500/20" placeholder="50000">
+                        <div class="text-[10px] text-slate-400 font-bold mt-2">Để trống nếu giảm theo %.</div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Hạn sử dụng</label>
+                    <input id="promo-expiry" type="date" class="mt-2 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-100 font-bold text-sm outline-none focus:ring-2 focus:ring-green-500/20">
+                </div>
+
+                <div class="flex items-center gap-2 mt-4 hidden" id="promo-active-container">
+                    <input type="checkbox" id="promo-active" class="w-4 h-4 text-green-600 rounded bg-slate-50 border-slate-300 focus:ring-green-500" checked>
+                    <label class="text-sm font-bold text-slate-700">Đang kích hoạt</label>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button onclick="closeCreateModal()" class="flex-1 py-3 bg-slate-100 text-slate-700 rounded-xl font-bold hover:bg-slate-200 transition">Hủy</button>
+                    <button onclick="savePromotion()" class="flex-1 py-3 bg-green-600 text-white rounded-xl font-black hover:bg-green-500 transition uppercase tracking-widest text-sm" id="modal-save-btn">Tạo voucher</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let promosData = [];
+        let isEditMode = false;
+
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('-translate-x-full'); }
+
+        function logoutAdmin() {
+            localStorage.clear();
+            window.location.href = '../user/login.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPromotions();
+        });
+
+        function openCreateModal() {
+            isEditMode = false;
+            document.getElementById('modal-subtitle').innerText = 'Tạo voucher';
+            document.getElementById('modal-title').innerText = 'Tạo mã giảm giá mới';
+            document.getElementById('modal-save-btn').innerText = 'Tạo voucher';
+            document.getElementById('promo-id').value = '';
+            document.getElementById('promo-code').value = '';
+            document.getElementById('promo-min').value = '';
+            document.getElementById('promo-percent').value = '';
+            document.getElementById('promo-amount').value = '';
+            document.getElementById('promo-active-container').classList.add('hidden');
+            
+            const modal = document.getElementById('create-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // default expiry 30 days
+            const exp = document.getElementById('promo-expiry');
+            if (exp && !exp.value) {
+                const d = new Date();
+                d.setDate(d.getDate() + 30);
+                exp.value = d.toISOString().slice(0, 10);
+            }
+        }
+
+        function closeCreateModal() {
+            const modal = document.getElementById('create-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function loadPromotions() {
+            const token = localStorage.getItem('token');
+            const grid = document.getElementById('tickets-grid');
+            grid.innerHTML = `<div class="col-span-3 text-center py-20 text-slate-400 font-bold">Đang tải dữ liệu...</div>`;
+            try {
+                const res = await fetch('http://localhost:5000/api/promotions', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!res.ok) throw new Error('API error');
+                promosData = await res.json();
+                renderTickets(promosData || []);
+            } catch (e) {
+                grid.innerHTML = `<div class="col-span-3 text-center py-20 text-rose-500 font-bold">Không tải được voucher từ server.</div>`;
+            }
+        }
+
+        function renderTickets(promos) {
+            const grid = document.getElementById('tickets-grid');
+            if (!promos.length) {
+                grid.innerHTML = `<div class="col-span-3 text-center py-20 text-slate-400 font-bold">Chưa có voucher nào.</div>`;
+                return;
+            }
+            grid.innerHTML = promos.map(p => {
+                const isPct = (Number(p.discountPercentage) || 0) > 0;
+                const leftBg = isPct ? 'bg-green-50 group-hover:bg-green-100' : 'bg-blue-50 group-hover:bg-blue-100';
+                const leftText = isPct ? 'text-green-600' : 'text-blue-600';
+                const main = isPct ? `${Number(p.discountPercentage) || 0}%` : `${(Number(p.discountAmount) || 0).toLocaleString('vi-VN')}đ`;
+                const mainSize = isPct ? 'text-4xl' : 'text-2xl';
+                const subtitle = isPct ? `Giảm theo %` : `Giảm thẳng`;
+                const exp = p.expiryDate ? new Date(p.expiryDate).toLocaleDateString('vi-VN') : '--';
+                const expired = p.expiryDate && new Date(p.expiryDate) < new Date();
+                const status = expired
+                    ? { cls: 'bg-rose-50 text-rose-700', label: 'Hết hạn' }
+                    : p.isActive
+                        ? { cls: 'bg-green-50 text-green-700', label: 'Đang chạy' }
+                        : { cls: 'bg-amber-50 text-amber-700', label: 'Tạm dừng' };
+                return `
+                    <div class="ticket group">
+                        <div class="ticket-left ${leftBg} transition-colors px-4">
+                            <span class="${mainSize} font-black ${leftText} tracking-tighter leading-none mb-1 text-center truncate w-full">${main}</span>
+                            <span class="text-[9px] font-black text-slate-700 uppercase tracking-widest text-center">${subtitle}</span>
+                        </div>
+                        <div class="ticket-right p-4 sm:p-6 overflow-hidden">
+                            <div>
+                                <div class="flex justify-between items-start mb-2 gap-2">
+                                    <h3 class="font-black text-slate-800 text-xs sm:text-sm leading-tight whitespace-nowrap overflow-x-auto no-scrollbar flex-1" title="${escapeHtml(p.code || '')}">${escapeHtml(p.code || '')}</h3>
+                                    <span class="px-2 py-1 ${status.cls} text-[9px] font-black uppercase tracking-widest rounded relative top-1 whitespace-nowrap shrink-0">${status.label}</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 font-bold mb-4">Đơn tối thiểu: ${(Number(p.minPurchase) || 0).toLocaleString('vi-VN')}đ</p>
+                                <div class="coupon-code inline-flex max-w-full bg-slate-50 border border-slate-200 rounded-lg px-4 py-2 overflow-hidden">
+                                    <span class="font-black text-slate-600 tracking-wider uppercase text-[10px] sm:text-xs whitespace-nowrap max-w-full overflow-x-auto no-scrollbar" title="${escapeHtml(p.code || '')}">${escapeHtml(p.code || '')}</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between relative z-10">
+                                <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">HSD: ${exp}</span>
+                                <div class="flex gap-2">
+                                    <button onclick="editPromotion('${p._id}')" class="w-7 h-7 bg-slate-50 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg flex items-center justify-center transition" title="Sửa"><span class="material-symbols-outlined text-sm">edit</span></button>
+                                    <button onclick="deletePromotion('${p._id}')" class="w-7 h-7 bg-slate-50 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg flex items-center justify-center transition" title="Xóa"><span class="material-symbols-outlined text-sm">delete</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function editPromotion(id) {
+            const promo = promosData.find(p => p._id === id);
+            if(!promo) return;
+            isEditMode = true;
+            document.getElementById('modal-subtitle').innerText = 'Chỉnh sửa voucher';
+            document.getElementById('modal-title').innerText = 'Cập nhật mã giảm giá';
+            document.getElementById('modal-save-btn').innerText = 'Lưu thay đổi';
+            
+            document.getElementById('promo-id').value = promo._id;
+            document.getElementById('promo-code').value = promo.code || '';
+            document.getElementById('promo-min').value = promo.minPurchase || '';
+            document.getElementById('promo-percent').value = promo.discountPercentage || '';
+            document.getElementById('promo-amount').value = promo.discountAmount || '';
+            document.getElementById('promo-expiry').value = promo.expiryDate ? new Date(promo.expiryDate).toISOString().slice(0, 10) : '';
+            
+            document.getElementById('promo-active-container').classList.remove('hidden');
+            document.getElementById('promo-active').checked = promo.isActive;
+            
+            const modal = document.getElementById('create-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        async function savePromotion() {
+            const token = localStorage.getItem('token');
+            const id = document.getElementById('promo-id').value;
+            const code = (document.getElementById('promo-code')?.value || '').trim().toUpperCase();
+            const minPurchase = Number(document.getElementById('promo-min')?.value || 0);
+            const discountPercentage = Number(document.getElementById('promo-percent')?.value || 0);
+            const discountAmount = Number(document.getElementById('promo-amount')?.value || 0);
+            const expiryDate = document.getElementById('promo-expiry')?.value;
+            const isActive = document.getElementById('promo-active')?.checked;
+
+            if (!code) return alert('Vui lòng nhập mã voucher.');
+            if (!expiryDate) return alert('Vui lòng chọn hạn sử dụng.');
+            if ((discountPercentage <= 0) && (discountAmount <= 0)) return alert('Vui lòng nhập % hoặc số tiền giảm.');
+
+            const url = isEditMode ? `http://localhost:5000/api/promotions/${id}` : `http://localhost:5000/api/promotions`;
+            const method = isEditMode ? 'PUT' : 'POST';
+            const bodyData = { code, minPurchase, discountPercentage, discountAmount, expiryDate };
+            if (isEditMode) bodyData.isActive = isActive;
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify(bodyData)
+                });
+                const data = await res.json();
+                if (!res.ok) return alert(data.message || 'Thao tác thất bại');
+                closeCreateModal();
+                await loadPromotions();
+                alert(isEditMode ? '✅ Cập nhật voucher thành công!' : '✅ Tạo voucher thành công!');
+            } catch (e) {
+                alert('⚠️ Không kết nối được server.');
+            }
+        }
+
+        async function deletePromotion(id) {
+            if(!confirm('Bạn có chắc chắn muốn xóa mã voucher này? Hành động này sẽ vô hiệu hóa các mã chưa sử dụng.')) return;
+            const token = localStorage.getItem('token');
+            try {
+                const res = await fetch(`http://localhost:5000/api/promotions/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!res.ok) throw new Error('Delete failed');
+                await loadPromotions();
+                alert('🗑️ Đã xóa mã voucher!');
+            } catch (e) {
+                alert('⚠️ Không kết nối được server để xóa voucher.');
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+        }
+    </script>
+
+        <script>
+            // Set Admin Name
+            document.addEventListener('DOMContentLoaded', () => {
+                const uStr = localStorage.getItem('currentUser');
+                if (uStr) {
+                    const u = JSON.parse(uStr);
+                    const el = document.getElementById('admin-header-name');
+                    if (el) el.innerText = u.displayName || u.username || 'Admin';
+                }
+            });
+        </script>
+    </body>
+</html>
